@@ -143,3 +143,82 @@ def decisao(request):
 
 def tela5(request):
     return render(request, 'core/tela5.html')
+
+
+# ---------- Tela 8: Comparativo final (sem BZU x com BZU) ----------
+# Valores ilustrativos (prova de conceito). Os números "sem BZU" repetem os da
+# Simulação 1 (IMPACTOS) para as telas ficarem coerentes entre si.
+# "pct_sem" = largura da barra vermelha; a barra verde é proporcional a ela.
+_METRICAS_BASE = [
+    {"rotulo": "Tempo de produção perdido", "sem": 140, "com": 35, "sufixo": "min", "pct_sem": 88},
+    {"rotulo": "Atraso no pedido",          "sem": 72,  "com": 12, "sufixo": "h",   "pct_sem": 90},
+    {"rotulo": "Custo estimado (÷1000)",    "sem": 38,  "com": 9,  "sufixo": "k",   "pct_sem": 84},
+    {"rotulo": "Etapas afetadas",           "sem": 4,   "com": 1,  "sufixo": "",    "pct_sem": 100},
+]
+METRICAS_COMPARATIVO = [
+    dict(m, pct_com=round(m["com"] / m["sem"] * m["pct_sem"])) for m in _METRICAS_BASE
+]
+
+COMPARATIVO_SEM = {
+    "titulo": "Sem monitoramento IoT",
+    "itens": [
+        "Anomalia identificada somente após a parada completa",
+        "Sem tempo para ação preventiva",
+        "4 etapas afetadas pelo efeito dominó",
+        "Atraso estimado de 72h no pedido",
+        "Decisões tomadas apenas após o impacto",
+    ],
+    "deteccao": "Após a parada completa",
+    "resposta": "~45 min após a falha",
+}
+COMPARATIVO_COM = {
+    "titulo": "Com monitoramento BZU",
+    "itens": [
+        "Sensor identificou anomalia antes da parada",
+        "Alerta gerado em tempo hábil para decisão",
+        "1 etapa afetada — impacto contido",
+        "Atraso estimado de 12h — vs 72h sem BZU",
+        "Equipe tomou decisão com base em dados",
+    ],
+    "deteccao": "8 min antes da parada",
+    "resposta": "~14 min após o alerta",
+}
+
+CUSTO_NAO_AGIR = [
+    {"icone": "clock", "titulo": "Tempo de resposta",
+     "sem": "~45 min após a falha", "com": "~14 min após o alerta",
+     "texto": "O tempo entre a anomalia e a ação tomada determina o tamanho do impacto."},
+    {"icone": "activity", "titulo": "Impacto acumulado",
+     "sem": "4 etapas afetadas", "com": "1 etapa afetada",
+     "texto": "Cada etapa atingida amplifica o atraso e o custo da cadeia."},
+    {"icone": "alert", "titulo": "Ponto de intervenção",
+     "sem": "Após a parada completa", "com": "8 min antes da parada",
+     "texto": "O monitoramento BZU pode antecipar o momento de decisão da equipe."},
+]
+
+MUDANCAS_BZU = [
+    {"icone": "wifi", "titulo": "Visibilidade",
+     "texto": "A equipe passou a ter acesso a dados de temperatura, vibração e consumo "
+              "em tempo real — antes invisíveis sem sensores."},
+    {"icone": "alert", "titulo": "Antecipação",
+     "texto": "A anomalia foi identificada antes de uma parada completa, ampliando a "
+              "janela de tempo para decisão."},
+    {"icone": "eye", "titulo": "Tomada de decisão",
+     "texto": "Com dados disponíveis, a equipe pôde avaliar o risco e escolher uma ação — "
+              "ignorar, investigar ou intervir."},
+    {"icone": "activity", "titulo": "Impactos potenciais",
+     "texto": "Uma intervenção oportuna pode reduzir a propagação dos efeitos. O resultado "
+              "depende da natureza da falha e da ação tomada."},
+]
+
+
+def comparativo(request):
+    # Tela 8: fecha a experiência comparando as duas simulações.
+    return render(request, "core/comparativo.html", {
+        "sem": COMPARATIVO_SEM,
+        "com": COMPARATIVO_COM,
+        "metricas": METRICAS_COMPARATIVO,
+        "custo": CUSTO_NAO_AGIR,
+        "mudancas": MUDANCAS_BZU,
+        "passos": _passos(4),
+    })

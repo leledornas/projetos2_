@@ -1,0 +1,14 @@
+{# Ícones de traço (24x24) no mesmo estilo das outras telas. Uso: {% include "core/includes/icone.html" with nome="clock" %} #}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if nome == "clock" %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+  {% elif nome == "activity" %}<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+  {% elif nome == "alert" %}<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>
+  {% elif nome == "wifi" %}<path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>
+  {% elif nome == "eye" %}<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>
+  {% elif nome == "chart" %}<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>
+  {% elif nome == "check" %}<path d="M20 6 9 17l-5-5"/>
+  {% elif nome == "x" %}<path d="M18 6 6 18M6 6l12 12"/>
+  {% elif nome == "restart" %}<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+  {% endif %}
+</svg>
