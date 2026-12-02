@@ -1,0 +1,218 @@
+/* Tela 8 — Comparativo final. Estende intro.css + simulacao.css (tokens, topbar, panel, tag, cta). */
+
+.app--comparativo { --ok: #55c76a; --erro: #f0443c; }
+
+.cmp {
+  flex: 1;
+  width: 100%;
+  max-width: 970px;
+  margin: 0 auto;
+  padding: 26px 24px 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cmp__head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cmp__title {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: #f1ecff;
+}
+.cmp__lead {
+  margin-top: 9px;
+  max-width: 380px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 300;
+  color: #6b4fb0;
+}
+
+/* ---------- Cenários lado a lado ---------- */
+.cenarios {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cenario {
+  padding: 18px 18px 16px;
+  border-radius: 12px;
+  background: rgba(14, 6, 34, 0.7);
+  border: 1px solid var(--borda);
+  box-shadow: 0 0 28px var(--brilho);
+}
+.cenario--sem { --borda: rgba(240, 68, 60, 0.55); --brilho: rgba(240, 68, 60, 0.12); --cor: var(--erro); }
+.cenario--com { --borda: rgba(85, 199, 106, 0.4);  --brilho: rgba(85, 199, 106, 0.08); --cor: var(--ok); }
+
+.cenario__titulo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cor);
+}
+.cenario__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cor); }
+
+.cenario__lista { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 13px; }
+.cenario__lista li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: #e7e0ff;
+}
+.cenario__lista svg { width: 10px; height: 10px; flex: 0 0 auto; stroke-width: 2.2; color: var(--cor); }
+
+.cenario__resumo {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 8.5px;
+  background: rgba(20, 8, 44, 0.8);
+  border: 1px solid rgba(88, 40, 170, 0.28);
+}
+.cenario--sem .cenario__resumo { background: rgba(60, 14, 110, 0.45); border-color: rgba(240, 68, 60, 0.4); }
+.cenario__resumo div { display: flex; gap: 4px; }
+.cenario__resumo dt { font-weight: 300; color: #6b4fb0; }
+.cenario__resumo dd { font-weight: 400; color: #a78bfa; }
+
+/* ---------- Painéis (impactos e custo) ---------- */
+.cmp__painel { margin-top: 16px; padding: 18px 18px 16px; background: rgba(14, 6, 34, 0.7); }
+.cmp__painel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f1ecff;
+}
+.cmp__painel-titulo svg { width: 13px; height: 13px; color: #a78bfa; }
+
+.metrica { margin-top: 14px; }
+.metrica__rotulo { font-size: 10px; font-weight: 300; color: #6b4fb0; }
+.barra-linha {
+  margin-top: 5px;
+  display: grid;
+  grid-template-columns: 52px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 8.5px;
+}
+.barra-linha__nome { text-align: right; font-weight: 400; color: #9d7dff; }
+.barra-linha__valor { font-weight: 400; color: #8a6fd0; white-space: nowrap; }
+
+.barra { height: 9px; border-radius: 9px; overflow: hidden; background: #1b0f3d; }
+.barra--com { background: #151030; }
+.barra__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 9px;
+  transition: width 0.9s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.barra--sem .barra__fill { background: #a8324d; }
+.barra--com .barra__fill { background: #3e9a58; }
+
+.cmp__nota { margin-top: 14px; font-size: 7.5px; font-weight: 300; color: #3d2c70; }
+
+/* ---------- O custo de não agir ---------- */
+.custo { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.custo__card {
+  padding: 14px 14px 13px;
+  border-radius: 9px;
+  background: rgba(40, 14, 86, 0.5);
+  border: 1px solid rgba(100, 50, 200, 0.3);
+}
+.custo__icone svg { width: 17px; height: 17px; color: #8b5cf6; }
+.custo__titulo { margin-top: 9px; font-size: 11px; font-weight: 600; color: #f1ecff; }
+.custo__valores { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.custo__valores li { display: flex; align-items: center; gap: 7px; font-size: 9px; font-weight: 400; }
+.custo__valores li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.custo__sem { color: #a855f7; }
+.custo__com { color: #818cf8; }
+.custo__texto { margin-top: 9px; font-size: 8px; line-height: 12px; font-weight: 300; color: #4d3a86; }
+
+/* ---------- O que mudou ---------- */
+.mudou { margin-top: 22px; }
+.mudou__titulo { font-size: 12px; font-weight: 600; color: #f1ecff; }
+.mudou__grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mudou__card {
+  display: flex;
+  gap: 11px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(60, 8, 74, 0.35);
+  border: 1px solid rgba(192, 38, 211, 0.75);
+}
+.mudou__icone svg { width: 15px; height: 15px; color: #d800f0; margin-top: 1px; }
+.mudou__card h3 { font-size: 11px; font-weight: 600; color: #f1ecff; }
+.mudou__card p { margin-top: 5px; font-size: 9px; line-height: 15px; font-weight: 300; color: #6b4fb0; }
+
+/* ---------- Fechamento ---------- */
+.fecho {
+  margin-top: 22px;
+  padding: 28px 24px 22px;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(14, 6, 34, 0.85);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  box-shadow: 0 0 36px rgba(120, 50, 230, 0.22);
+}
+.fecho__titulo { font-size: 15px; font-weight: 700; color: #f1ecff; }
+.fecho__texto { margin: 12px auto 0; max-width: 520px; font-size: 10.5px; line-height: 17px; font-weight: 300; color: #6b4fb0; }
+.fecho__nota { margin-top: 12px; font-size: 7.5px; font-weight: 300; color: #3d2c70; }
+
+/* ---------- Ações finais ---------- */
+.acoes { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: 10px;
+  color: #a78bfa;
+  text-decoration: none;
+  background: rgba(20, 8, 44, 0.7);
+  border: 1px solid rgba(124, 58, 237, 0.32);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.btn-ghost svg { width: 11px; height: 11px; }
+.btn-ghost:hover { background: rgba(88, 28, 135, 0.35); border-color: rgba(167, 139, 250, 0.6); color: #ddd0ff; }
+.btn-ghost:focus-visible, .cta--reiniciar:focus-visible { outline: 2px solid #c026d3; outline-offset: 3px; }
+
+.cta--reiniciar { margin-top: 0; height: 40px; min-width: 0; padding: 0 24px; gap: 8px; font-size: 12px; }
+.cta--reiniciar svg { width: 13px; height: 13px; }
+.cta--reiniciar:hover svg { transform: rotate(-200deg); }
+
+/* ---------- Entrada suave (ativada pelo JS) ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(12px); }
+.js [data-reveal].is-in { opacity: 1; transform: none; transition: opacity 0.55s ease, transform 0.55s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-reveal].is-in { opacity: 1; transform: none; transition: none; }
+  .barra__fill { transition: none; }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .cenarios, .mudou__grid { grid-template-columns: 1fr; }
+  .custo { grid-template-columns: 1fr; }
+  .cmp__title { font-size: 19px; }
+}
+@media (max-width: 520px) {
+  .barra-linha { grid-template-columns: 44px 1fr 36px; gap: 6px; }
+  .acoes > * { width: 100%; justify-content: center; }
+}
+
+/* Ícone do Reiniciar da topbar (o SVG do include não traz width/height) */
+.app--comparativo .btn-reiniciar svg { width: 12px; height: 12px; }
