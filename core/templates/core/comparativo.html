@@ -1,0 +1,173 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoTech · Comparativo final — Sem × Com monitoramento BZU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/intro.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/simulacao.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/comparativo.css' %}">
+</head>
+<body>
+  <div class="app app--sim app--comparativo" id="app">
+
+    <header class="topbar">
+      <a class="logo" href="{% url 'core:intro' %}" aria-label="IoTech">
+        <img src="{% static 'core/img/logo.svg' %}" alt="IoTech" width="80" height="21">
+      </a>
+
+      <nav class="stepper" aria-label="Progresso">
+        {% for passo in passos %}
+          <div class="step{% if passo.ativo %} is-active{% endif %}">
+            <span class="step__bar"></span>
+            <span class="step__label">{{ passo.label }}</span>
+          </div>
+        {% endfor %}
+      </nav>
+
+      <a class="btn-reiniciar" href="{% url 'core:intro' %}" data-nav>
+        {% include "core/includes/icone.html" with nome="restart" %}
+        Reiniciar
+      </a>
+    </header>
+
+    <main class="cmp">
+
+      <header class="cmp__head" data-reveal>
+        <span class="badge">Comparativo final</span>
+        <h1 class="cmp__title">Sem monitoramento × Com monitoramento BZU</h1>
+        <p class="cmp__lead">
+          Observe como a identificação antecipada de anomalias pode influenciar
+          a resposta a uma falha na produção.
+        </p>
+      </header>
+
+      <!-- Cenários lado a lado -->
+      <div class="cenarios">
+        <section class="cenario cenario--sem" aria-labelledby="sem-titulo" data-reveal>
+          <h2 class="cenario__titulo" id="sem-titulo"><span class="cenario__dot"></span>{{ sem.titulo }}</h2>
+          <ul class="cenario__lista">
+            {% for item in sem.itens %}
+              <li>{% include "core/includes/icone.html" with nome="x" %}<span>{{ item }}</span></li>
+            {% endfor %}
+          </ul>
+          <dl class="cenario__resumo">
+            <div><dt>Detecção:</dt><dd>{{ sem.deteccao }}</dd></div>
+            <div><dt>Resposta:</dt><dd>{{ sem.resposta }}</dd></div>
+          </dl>
+        </section>
+
+        <section class="cenario cenario--com" aria-labelledby="com-titulo" data-reveal>
+          <h2 class="cenario__titulo" id="com-titulo"><span class="cenario__dot"></span>{{ com.titulo }}</h2>
+          <ul class="cenario__lista">
+            {% for item in com.itens %}
+              <li>{% include "core/includes/icone.html" with nome="check" %}<span>{{ item }}</span></li>
+            {% endfor %}
+          </ul>
+          <dl class="cenario__resumo">
+            <div><dt>Detecção:</dt><dd>{{ com.deteccao }}</dd></div>
+            <div><dt>Resposta:</dt><dd>{{ com.resposta }}</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <!-- Comparação de impactos (barras) -->
+      <section class="panel cmp__painel" aria-labelledby="impactos-titulo" data-reveal>
+        <h2 class="cmp__painel-titulo" id="impactos-titulo">
+          {% include "core/includes/icone.html" with nome="chart" %}
+          Comparação de impactos
+        </h2>
+
+        {% for m in metricas %}
+          <div class="metrica">
+            <h3 class="metrica__rotulo">{{ m.rotulo }}</h3>
+            <div class="barra-linha" role="img" aria-label="Sem BZU: {{ m.sem }}{{ m.sufixo }}">
+              <span class="barra-linha__nome">Sem BZU</span>
+              <span class="barra barra--sem"><span class="barra__fill" data-pct="{{ m.pct_sem }}"></span></span>
+              <span class="barra-linha__valor" data-valor="{{ m.sem }}" data-sufixo="{{ m.sufixo }}">{{ m.sem }}{{ m.sufixo }}</span>
+            </div>
+            <div class="barra-linha" role="img" aria-label="Com BZU: {{ m.com }}{{ m.sufixo }}">
+              <span class="barra-linha__nome">Com BZU</span>
+              <span class="barra barra--com"><span class="barra__fill" data-pct="{{ m.pct_com }}"></span></span>
+              <span class="barra-linha__valor" data-valor="{{ m.com }}" data-sufixo="{{ m.sufixo }}">{{ m.com }}{{ m.sufixo }}</span>
+            </div>
+          </div>
+        {% endfor %}
+
+        <p class="cmp__nota">* Valores ilustrativos — simulação didática</p>
+      </section>
+
+      <!-- O custo de não agir -->
+      <section class="panel cmp__painel" aria-labelledby="custo-titulo" data-reveal>
+        <h2 class="cmp__painel-titulo" id="custo-titulo">O custo de não agir</h2>
+        <div class="custo">
+          {% for c in custo %}
+            <article class="custo__card">
+              <span class="custo__icone">{% include "core/includes/icone.html" with nome=c.icone %}</span>
+              <h3 class="custo__titulo">{{ c.titulo }}</h3>
+              <ul class="custo__valores">
+                <li class="custo__sem">{{ c.sem }}</li>
+                <li class="custo__com">{{ c.com }}</li>
+              </ul>
+              <p class="custo__texto">{{ c.texto }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- O que mudou -->
+      <section class="mudou" aria-labelledby="mudou-titulo" data-reveal>
+        <h2 class="mudou__titulo" id="mudou-titulo">O que mudou com o monitoramento BZU?</h2>
+        <div class="mudou__grid">
+          {% for m in mudancas %}
+            <article class="mudou__card">
+              <span class="mudou__icone">{% include "core/includes/icone.html" with nome=m.icone %}</span>
+              <div>
+                <h3>{{ m.titulo }}</h3>
+                <p>{{ m.texto }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Fechamento -->
+      <section class="fecho" data-reveal>
+        <h2 class="fecho__titulo">Tecnologia que antecipa o que pode parar.</h2>
+        <p class="fecho__texto">
+          O monitoramento IoT pode transformar dados de sensores em informações para apoiar
+          decisões, permitindo que a equipe tenha maior visibilidade da operação e avalie
+          possíveis ações antes que um problema gere impactos maiores.
+        </p>
+        <p class="fecho__nota">* Esta é uma demonstração didática. Valores ilustrativos — prova de conceito para projeto acadêmico.</p>
+      </section>
+
+      <div class="acoes" data-reveal>
+        <a class="btn-ghost" href="{% url 'core:simulacao1' %}" data-nav>
+          {% include "core/includes/icone.html" with nome="restart" %}
+          Repetir sem BZU
+        </a>
+        <a class="btn-ghost" href="{% url 'core:decisao' %}" data-nav>
+          {% include "core/includes/icone.html" with nome="wifi" %}
+          Repetir com BZU
+        </a>
+        <a class="cta cta--reiniciar" id="btn-reiniciar-exp" href="{% url 'core:intro' %}" data-nav>
+          {% include "core/includes/icone.html" with nome="restart" %}
+          Reiniciar experiência
+        </a>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <span>BZU • IoTech — Simulador de Efeito Dominó</span>
+      <span>Valores ilustrativos · Prova de conceito</span>
+    </footer>
+
+  </div>
+  <script src="{% static 'core/js/comparativo.js' %}"></script>
+</body>
+</html>
