@@ -85,11 +85,10 @@
   /* Pipeline */
   .pipeline-card { margin-top: 16px; border-color: rgba(93, 14, 192, 0.3); }
   .pipeline { display: flex; align-items: center; gap: 8px; padding-top: 12px; }
-  .link { flex: 1 1 16px; min-width: 16px; height: 2px; border-radius: 99px; background: rgba(45, 31, 110, 0.27); transition: background .4s; }
+  .link { flex: 0 0 16px; min-width: 16px; height: 2px; border-radius: 99px; background: rgba(45, 31, 110, 0.27); transition: background .4s; }
   .link.done { background: var(--purple); }
   .machine {
-    flex: 0 0 auto; width: calc((100% - 3 * 8px - 3 * 16px) / 4);
-    min-width: 120px;
+    flex: 1 1 0; min-width: 0;
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     padding: 16px; border-radius: 12px;
     background: rgba(47, 13, 104, 0.3);
@@ -162,7 +161,7 @@
     .progress { display: none; }
     header { justify-content: space-between; }
     .pipeline { flex-direction: column; align-items: stretch; }
-    .machine { width: 100%; }
+    .machine { flex: 0 0 auto; width: 100%; }
     .link { width: 2px; height: 16px; flex: 0 0 16px; align-self: center; }
     .grid { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 4px; }
@@ -223,7 +222,7 @@
           <span class="metric-value" id="temp-v">71.0°C</span>
         </div>
         <div class="bar"><span id="temp-b" style="width:71%"></span></div>
-        <p class="limit">Limite: 80°C</p>
+        <p class="limit" id="temp-l">Limite: 80°C</p>
       </div>
 
       <div class="metric">
@@ -235,12 +234,12 @@
           <span class="metric-value" id="vib-v">1.10 mm/s</span>
         </div>
         <div class="bar"><span id="vib-b" style="width:27.5%"></span></div>
-        <p class="limit">Limite: 2.0 mm/s</p>
+        <p class="limit" id="vib-l">Limite: 2.0 mm/s</p>
       </div>
 
       <div class="stats">
         <div class="stat"><small>Eficiência</small><b id="eff">98%</b></div>
-        <div class="stat"><small>Uptime</small><b>4h 22m</b></div>
+        <div class="stat"><small>Uptime</small><b id="uptime">4h 22m</b></div>
       </div>
       <p class="note">* dados ilustrativos</p>
     </section>
@@ -272,11 +271,12 @@
 
 <script>
   const machines = [
-    { name: 'Máquina 01', role: 'Preparação' },
-    { name: 'Máquina 02', role: 'Processamento' },
-    { name: 'Máquina 03', role: 'Montagem' },
-    { name: 'Máquina 04', role: 'Finalização' },
+    { name: 'Máquina 01', role: 'Preparação',   temp: 64.0, tempLim: 80, vib: 0.90, vibLim: 2.0, eff: 97, uptime: '4h 22m' },
+    { name: 'Máquina 02', role: 'Processamento', temp: 71.0, tempLim: 80, vib: 1.10, vibLim: 2.0, eff: 98, uptime: '4h 22m' },
+    { name: 'Máquina 03', role: 'Montagem',      temp: 58.5, tempLim: 75, vib: 0.70, vibLim: 2.0, eff: 96, uptime: '4h 22m' },
+    { name: 'Máquina 04', role: 'Finalização',   temp: 49.0, tempLim: 70, vib: 0.50, vibLim: 1.5, eff: 99, uptime: '4h 22m' },
   ];
+  const original = machines.map(m => ({ temp: m.temp, vib: m.vib, eff: m.eff }));  // para o Reiniciar
   const labels = { aguardando: 'Aguardando', rodando: 'Em operação', ok: 'Normal', alerta: 'Alerta preditivo' };
   const $ = (id) => document.getElementById(id);
   let selected = 1, timers = [], running = false;
@@ -316,12 +316,21 @@
     $('d-status').textContent = labels[st];
     const dot = $('d-dot');
     dot.style.background = { aguardando: '', rodando: '#8e51ff', ok: '#5bca6d', alerta: '#f5a524' }[st];
+
+    // Valores da máquina selecionada (escalas: temperatura 0–100 °C, vibração 0–4 mm/s)
+    $('temp-v').textContent = m.temp.toFixed(1) + '°C';
+    $('temp-b').style.width = Math.min(100, m.temp) + '%';
+    $('temp-l').textContent = 'Limite: ' + m.tempLim + '°C';
+    $('vib-v').textContent = m.vib.toFixed(2) + ' mm/s';
+    $('vib-b').style.width = Math.min(100, m.vib / 4 * 100) + '%';
+    $('vib-l').textContent = 'Limite: ' + m.vibLim.toFixed(1) + ' mm/s';
+    $('eff').textContent = m.eff + '%';
+    $('uptime').textContent = m.uptime;
   }
 
-  function setMetrics(temp, vib, eff) {
-    $('temp-v').textContent = temp.toFixed(1) + '°C'; $('temp-b').style.width = temp + '%';
-    $('vib-v').textContent = vib.toFixed(2) + ' mm/s'; $('vib-b').style.width = (vib / 2 * 100) + '%';
-    $('eff').textContent = eff + '%';
+  function setMetrics(i, temp, vib, eff) {
+    Object.assign(machines[i], { temp, vib, eff });
+    if (i === selected) updateDetail();
   }
 
   function log(time, text, warn) {
@@ -343,9 +352,9 @@
 
     later(0,    () => { setState(0, 'rodando'); log('00:00', 'Máquina 01 iniciou a preparação.'); });
     later(1500, () => { setState(0, 'ok'); $('link1').classList.add('done'); setState(1, 'rodando'); log('00:15', 'Máquina 02 iniciou o processamento.'); });
-    later(3000, () => { setMetrics(76.5, 1.55, 94); log('00:30', 'Sensores detectam aumento de temperatura na Máquina 02.', true); });
-    later(4500, () => { setMetrics(79.2, 1.85, 91); setState(1, 'alerta'); log('00:45', 'Alerta preditivo: anomalia antecipada antes da parada completa.', true); });
-    later(6000, () => { setMetrics(72.0, 1.20, 97); setState(1, 'ok'); $('link2').classList.add('done'); setState(2, 'rodando'); log('01:00', 'Manutenção acionada. Máquina 02 estabilizada.'); });
+    later(3000, () => { setMetrics(1, 76.5, 1.55, 94); log('00:30', 'Sensores detectam aumento de temperatura na Máquina 02.', true); });
+    later(4500, () => { setMetrics(1, 79.2, 1.85, 91); setState(1, 'alerta'); log('00:45', 'Alerta preditivo: anomalia antecipada antes da parada completa.', true); });
+    later(6000, () => { setMetrics(1, 72.0, 1.20, 97); setState(1, 'ok'); $('link2').classList.add('done'); setState(2, 'rodando'); log('01:00', 'Manutenção acionada. Máquina 02 estabilizada.'); });
     later(7500, () => { setState(2, 'ok'); $('link3').classList.add('done'); setState(3, 'rodando'); log('01:15', 'Máquina 03 concluiu a montagem.'); });
     later(9000, () => { setState(3, 'ok'); log('01:30', 'Linha concluída sem parada. Compare com a Simulação 1.'); running = false; $('start').disabled = false; });
   }
@@ -354,7 +363,7 @@
     timers.forEach(clearTimeout); timers = []; running = false;
     $('start').disabled = false; $('app').classList.remove('running');
     $('events').innerHTML = ''; $('empty').style.display = '';
-    setMetrics(71.0, 1.10, 98);
+    machines.forEach((m, i) => Object.assign(m, original[i]));
     selected = 1; render();
   }
 
