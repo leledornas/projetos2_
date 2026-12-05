@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from . import views, views_tela7
 
 app_name = "core"
 
@@ -11,4 +11,7 @@ urlpatterns = [
     path("simulacao-2/decisao/", views.decisao, name="decisao"),
     path('tela5/', views.tela5, name='tela5'),
     path("comparativo/", views.comparativo, name="comparativo"),
+    path("acionar_manutencao/", views_tela7.tela7, {"situacao": "bem"}, name="tela7_bem"),
+    path("verificar_dados/", views_tela7.tela7, {"situacao": "ruim"}, name="tela7_ruim"),
+    path("ignorar_alerta/", views_tela7.tela7, {"situacao": "pessimo"}, name="tela7_pessimo"),
 ]
