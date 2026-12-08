@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -6,7 +6,7 @@
 <title>BZU • IoTech — Simulador de Efeito Dominó</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #08041a;
@@ -20,6 +20,7 @@
     --bar-bg: rgba(77, 23, 154, 0.5);
     --border: rgba(77, 23, 154, 0.3);
     --green: #5bca6d;
+    --red: #f0443c;
     --wait: #5d0ec0;
     --wait-text: #7008e7;
   }
@@ -33,8 +34,9 @@
     flex-direction: column;
     min-height: 100vh;
   }
+  [hidden] { display: none !important; }
 
-  /* Header */
+  /* ---------- Header ---------- */
   header {
     display: flex; align-items: center; gap: 12px;
     padding: 12px 24px;
@@ -42,39 +44,43 @@
     backdrop-filter: blur(14px);
     border-bottom: 0.8px solid rgba(77, 23, 154, 0.4);
   }
-  .logo { font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: #b50be6; width: 79px; }
+  .logo { display: flex; align-items: center; width: 80px; }
+  .logo img { display: block; height: 21px; width: auto; }
   .progress { flex: 1; display: flex; justify-content: center; padding: 0 8px; }
   .progress ol { list-style: none; display: flex; align-items: center; gap: 8px; }
-  .step { display: flex; align-items: center; gap: 4px; opacity: .5; font-size: 9px; color: var(--muted); }
+  .step { display: flex; align-items: center; gap: 4px; opacity: .55; font-size: 9px; color: var(--muted); }
   .step i { display: block; width: 16px; height: 4px; border-radius: 99px; background: var(--purple); }
   .step.active { opacity: 1; color: var(--magenta); }
   .step.active i { width: 40px; background: var(--magenta); }
-  .step.future { opacity: .2; }
+  .step.future { opacity: .25; }
   .step.future i { background: #4d179a; }
   .sep { width: 8px; height: 2px; border-radius: 99px; background: var(--bar-bg); }
 
   .btn-ghost {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 10px; border-radius: 8px;
-    border: 0.8px solid rgba(77, 23, 154, 0.4);
-    background: transparent; color: var(--muted);
+    border: 0.8px solid rgba(77, 23, 154, 0.5);
+    background: rgba(20, 10, 50, .5); color: var(--muted);
     font: 400 11px/16.5px 'Outfit', sans-serif; cursor: pointer;
   }
   .btn-ghost:hover { color: var(--accent-text); border-color: var(--purple); }
+  .btn-ghost--lg { padding: 10px 14px; font-size: 12px; color: #a78bfa; border-color: rgba(124, 58, 237, .5); border-radius: 10px; }
 
-  /* Main */
-  main { flex: 1; width: 100%; max-width: 1024px; margin: 0 auto; padding: 24px; }
+  /* ---------- Main ---------- */
+  main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 28px 24px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .badges { display: flex; align-items: center; gap: 8px; }
   .badge {
     padding: 2px 8px; border-radius: 4px; font-size: 10px; line-height: 15px;
     color: #7c86ff; background: rgba(30, 26, 77, 0.3);
     border: 0.8px solid rgba(67, 45, 215, 0.4);
   }
-  .live { display: flex; align-items: center; gap: 4px; font-size: 10px; line-height: 15px; color: var(--green); }
-  .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); opacity: .4; }
+  .live { display: flex; align-items: center; gap: 5px; font-size: 10px; line-height: 15px; color: var(--green); }
+  .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); opacity: .5; }
   .running .live::before { opacity: 1; box-shadow: 0 0 8px var(--green); }
   h1 { font-size: 18px; line-height: 28px; font-weight: 700; padding-top: 4px; }
   .lead { max-width: 448px; font-size: 12px; line-height: 16px; color: var(--muted); padding-top: 2px; }
+  .running .lead { max-width: none; }
 
   .card {
     background: var(--panel); backdrop-filter: blur(14px);
@@ -82,18 +88,18 @@
   }
   .eyebrow { font-size: 10px; line-height: 15px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
 
-  /* Pipeline */
+  /* ---------- Linha de produção ---------- */
   .pipeline-card { margin-top: 16px; border-color: rgba(93, 14, 192, 0.3); }
   .pipeline { display: flex; align-items: center; gap: 8px; padding-top: 12px; }
-  .link { flex: 0 0 16px; min-width: 16px; height: 2px; border-radius: 99px; background: rgba(45, 31, 110, 0.27); transition: background .4s; }
-  .link.done { background: var(--purple); }
+  .link { flex: 0 0 12px; min-width: 12px; height: 2px; border-radius: 99px; background: rgba(120, 100, 190, .35); }
   .machine {
+    position: relative;
     flex: 1 1 0; min-width: 0;
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     padding: 16px; border-radius: 12px;
     background: rgba(47, 13, 104, 0.3);
     border: 1px solid rgba(127, 34, 254, 0.4);
-    cursor: pointer; transition: box-shadow .3s, border-color .3s;
+    cursor: pointer; transition: box-shadow .3s, border-color .3s, background .3s;
   }
   .machine.selected {
     border-color: transparent;
@@ -103,43 +109,113 @@
   .machine strong { font-size: 11px; line-height: 13.75px; color: rgba(237, 233, 254, .9); }
   .state { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 500; line-height: 15px; color: var(--wait-text); }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--wait); }
-  .machine[data-state="rodando"] .state { color: #c4b4ff; }
-  .machine[data-state="rodando"] .dot { background: #8e51ff; box-shadow: 0 0 8px #8e51ff; }
-  .machine[data-state="ok"] .state { color: var(--green); }
-  .machine[data-state="ok"] .dot { background: var(--green); }
-  .machine[data-state="alerta"] .state { color: #f5a524; }
-  .machine[data-state="alerta"] .dot { background: #f5a524; box-shadow: 0 0 8px #f5a524; }
 
-  /* Details + timeline */
-  .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: start; padding-top: 16px; }
-  .detail-head { display: flex; justify-content: space-between; align-items: flex-start; }
-  .status { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; line-height: 15px; color: var(--wait-text); }
-  .detail h3 { font-size: 14px; line-height: 20px; font-weight: 700; padding-top: 2px; }
-  .gear-box { padding: 6px; border-radius: 8px; background: rgba(47, 13, 104, .3); border: 0.8px solid var(--border); display: flex; }
-  .gear-box svg { width: 18px; height: 18px; color: #8e51ff; }
+  /* Operando: bolinha roxa com halo */
+  .machine[data-state="operando"] .state { color: #c4b4ff; }
+  .machine[data-state="operando"] .dot { background: #8e51ff; box-shadow: 0 0 0 4px rgba(142, 81, 255, .3); }
+
+  /* Anomalia: card vermelho com selo "!" no canto */
+  .machine[data-state="anomalia"] { background: rgba(90, 14, 30, .35); border-color: rgba(240, 68, 60, .65); }
+  .machine[data-state="anomalia"].selected { border-color: rgba(240, 68, 60, .65); box-shadow: 0 0 22px rgba(240, 68, 60, .25); }
+  .machine[data-state="anomalia"] svg { color: #a56bff; }
+  .machine[data-state="anomalia"] .state { color: #ff5b52; }
+  .machine[data-state="anomalia"] .dot { background: var(--red); box-shadow: 0 0 0 4px rgba(240, 68, 60, .3); }
+  .machine[data-state="anomalia"]::after {
+    content: "!"; position: absolute; top: -6px; right: -6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--red); color: #fff; font-size: 10px; font-weight: 700;
+    box-shadow: 0 0 10px rgba(240, 68, 60, .6);
+  }
+
+  /* ---------- Detalhes + linha do tempo ---------- */
+  .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start; padding-top: 16px; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 600; line-height: 15px; color: var(--wait-text); }
+  .status .dot { width: 10px; height: 10px; }
+  .status[data-state="operando"] { color: #c4b4ff; }
+  .status[data-state="operando"] .dot { background: #8e51ff; box-shadow: 0 0 0 4px rgba(142, 81, 255, .3); }
+  .status[data-state="anomalia"] { color: #ff5b52; }
+  .status[data-state="anomalia"] .dot { background: var(--red); box-shadow: 0 0 0 4px rgba(240, 68, 60, .3); }
+  .iot-tag {
+    padding: 1px 6px; border-radius: 4px; font-size: 8px; font-weight: 500; letter-spacing: .5px;
+    color: #a99bd6; border: 0.8px solid rgba(124, 58, 237, .45); background: rgba(30, 14, 70, .5);
+  }
+  .detail h3 { font-size: 14px; line-height: 20px; font-weight: 700; padding-top: 4px; }
   .metric { padding-top: 12px; }
   .metric + .metric { padding-top: 10px; }
   .metric-row { display: flex; justify-content: space-between; align-items: center; }
   .metric-label { display: flex; align-items: center; gap: 4px; font-size: 10px; line-height: 15px; color: var(--muted); }
   .metric-label svg { width: 12px; height: 12px; }
-  .metric-value { font-size: 11px; font-weight: 600; line-height: 16.5px; color: var(--accent-text); }
+  .metric-value { font-size: 11px; font-weight: 600; line-height: 16.5px; color: #f3efff; }
   .bar { margin-top: 4px; height: 6px; border-radius: 99px; background: var(--bar-bg); overflow: hidden; }
-  .bar > span { display: block; height: 100%; border-radius: 99px; background: var(--bar); transition: width .6s; }
+  .bar > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7a3bff, #9b5cff); transition: width .6s; }
   .limit { text-align: right; font-size: 9px; line-height: 13.5px; color: var(--muted); padding-top: 2px; }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; }
   .stat { padding: 8px; border-radius: 8px; background: rgba(47, 13, 104, .5); border: 0.8px solid var(--border); }
   .stat small { display: block; font-size: 9px; line-height: 13.5px; color: var(--muted); }
   .stat b { display: block; font-size: 14px; line-height: 20px; color: var(--accent-text); padding-top: 2px; }
+  .detail-aviso {
+    display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 9px 10px;
+    border-radius: 8px; font-size: 10px; line-height: 15px; color: #ff8a82;
+    background: rgba(90, 14, 30, .35); border: 0.8px solid rgba(240, 68, 60, .45);
+  }
   .note { text-align: right; font-size: 9px; line-height: 13.5px; color: rgba(107, 95, 160, .4); padding-top: 12px; }
 
   .timeline { border-color: rgba(93, 14, 192, 0.3); }
-  .timeline ul { list-style: none; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .timeline li { font-size: 12px; line-height: 16px; color: var(--accent-text); display: flex; gap: 8px; }
-  .timeline li time { color: var(--muted); font-size: 10px; min-width: 38px; padding-top: 1px; }
-  .timeline li.warn { color: #f5a524; }
+  .timeline ul { list-style: none; padding-top: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .timeline li { display: flex; align-items: flex-start; gap: 12px; }
+  .timeline li > div { display: flex; flex-direction: column; gap: 2px; }
+  .timeline li time { color: var(--muted); font-size: 9px; line-height: 12px; }
+  .timeline li span.txt { font-size: 12px; line-height: 16px; color: var(--text); }
+  .tl-dot { flex: 0 0 8px; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--green); }
+  li.erro .tl-dot { background: var(--red); box-shadow: 0 0 0 5px rgba(240, 68, 60, .3); }
+  li.warn .tl-dot { background: #f5a524; box-shadow: 0 0 0 5px rgba(245, 165, 36, .25); }
   .empty { text-align: center; font-size: 12px; line-height: 16px; color: rgba(107, 95, 160, .5); padding: 20px 0 8px; }
 
-  /* CTA */
+  /* Aparecer suave */
+  .aparece { animation: aparece .5s ease both; }
+  @keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Painel "Anomalia identificada" ---------- */
+  .alerta-panel {
+    margin-top: 18px; padding: 16px 16px 18px; border-radius: 12px;
+    background: rgba(40, 26, 6, .35); border: 0.8px solid rgba(214, 170, 40, .5);
+  }
+  .alerta-head { display: flex; align-items: center; gap: 14px; }
+  .alerta-icon {
+    flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+    color: #f5c524; border: 1px solid rgba(245, 197, 36, .7); background: rgba(60, 40, 6, .4);
+  }
+  .alerta-icon svg { width: 17px; height: 17px; }
+  .alerta-head h2 { font-size: 13px; font-weight: 600; line-height: 18px; color: #fff; }
+  .alerta-head p { font-size: 11px; line-height: 16px; color: #7a6aa8; }
+  .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .opcao {
+    text-align: left; cursor: pointer; padding: 14px 14px 12px; border-radius: 10px;
+    background: rgba(28, 12, 66, .95); border: 1px solid var(--border); color: var(--text);
+    font-family: 'Outfit', sans-serif; transition: transform .2s;
+  }
+  .opcao:hover { transform: translateY(-2px); }
+  .opcao .topo { display: flex; justify-content: space-between; align-items: center; }
+  .opcao .topo svg { width: 14px; height: 14px; }
+  .opcao .tag { font-size: 8.5px; padding: 2px 8px; border-radius: 99px; }
+  .opcao h3 { font-size: 14px; font-weight: 600; margin-top: 16px; color: #fff; }
+  .opcao small { display: block; font-size: 10px; color: #8a7bb8; margin-top: 3px; }
+  .opcao .sel { display: block; font-size: 10px; margin-top: 12px; }
+  .opcao--ignorar   { border-color: rgba(240, 68, 60, .7);   box-shadow: 0 0 22px rgba(240, 68, 60, .45); }
+  .opcao--ignorar   .topo svg { color: #ff6b63; }
+  .opcao--ignorar   .sel { color: #ff7a2e; }
+  .opcao--ignorar   .tag { background: rgba(120, 20, 40, .7); color: #ff8a82; }
+  .opcao--verificar { border-color: rgba(255, 149, 20, .7);  box-shadow: 0 0 22px rgba(255, 149, 20, .4); }
+  .opcao--verificar .topo svg { color: #ffb561; }
+  .opcao--verificar .sel { color: #ffb020; }
+  .opcao--verificar .tag { background: rgba(110, 60, 20, .7); color: #ffb561; }
+  .opcao--manutencao { border-color: rgba(100, 171, 101, .7); box-shadow: 0 0 22px rgba(100, 200, 110, .4); }
+  .opcao--manutencao .topo svg { color: #6fd07a; }
+  .opcao--manutencao .sel { color: #5bd36b; }
+  .opcao--manutencao .tag { background: rgba(30, 80, 50, .7); color: #8fd491; }
+
+  /* ---------- CTA ---------- */
   .cta-wrap { display: flex; justify-content: center; padding-top: 24px; }
   .cta {
     display: inline-flex; align-items: center; gap: 8px; height: 48px;
@@ -154,16 +230,18 @@
   footer {
     display: flex; justify-content: space-between; align-items: center;
     padding: 12px 24px; border-top: 0.8px solid var(--border);
-    font-size: 9px; line-height: 13.5px; color: rgba(107, 95, 160, .4);
+    font-size: 9px; line-height: 13.5px; color: rgba(107, 95, 160, .45);
   }
 
   @media (max-width: 800px) {
     .progress { display: none; }
     header { justify-content: space-between; }
+    .top { flex-direction: column; }
     .pipeline { flex-direction: column; align-items: stretch; }
     .machine { flex: 0 0 auto; width: 100%; }
-    .link { width: 2px; height: 16px; flex: 0 0 16px; align-self: center; }
+    .link { width: 2px; height: 12px; flex: 0 0 12px; align-self: center; }
     .grid { grid-template-columns: 1fr; }
+    .opcoes { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: 4px; }
   }
 </style>
@@ -171,8 +249,9 @@
 <body>
 
 <header>
-  <!-- Troque este texto pelo logo exportado do Figma (SVG): <img src="assets/logo.svg" alt="IoTech"> -->
-  <div class="logo">iotech</div>
+  <a class="logo" href="{% url 'core:intro' %}" aria-label="IoTech">
+    <img src="{% static 'core/img/logo.svg' %}" alt="IoTech">
+  </a>
   <nav class="progress" aria-label="Etapas">
     <ol>
       <li class="step"><i></i>Início</li><li class="sep"></li>
@@ -189,29 +268,34 @@
 </header>
 
 <main id="app">
-  <div class="badges">
-    <span class="badge">Simulação 02</span>
-    <span class="live">Monitoramento BZU: ATIVO</span>
+  <div class="top">
+    <div>
+      <div class="badges">
+        <span class="badge">Simulação 02</span>
+        <span class="live">Monitoramento BZU: ATIVO</span>
+      </div>
+      <h1>Com monitoramento BZU</h1>
+      <p class="lead" id="lead">A mesma linha de produção, agora com sensores IoT conectados. Observe como os dados podem antecipar uma anomalia.</p>
+    </div>
+    <!-- Aparece junto com a anomalia -->
+    <button class="btn-ghost btn-ghost--lg" id="reset2" type="button" hidden>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      Reiniciar
+    </button>
   </div>
-  <h1>Com monitoramento BZU</h1>
-  <p class="lead">A mesma linha de produção, agora com sensores IoT conectados. Observe como os dados podem antecipar uma anomalia.</p>
 
   <section class="card pipeline-card">
-    <p class="eyebrow">Linha de produção — sensores IoT conectados</p>
+    <p class="eyebrow" id="linha-titulo">Linha de produção — sensores IoT conectados</p>
     <div class="pipeline" id="pipeline"></div>
   </section>
 
   <div class="grid">
     <section class="card detail">
-      <div class="detail-head">
-        <div>
-          <div class="status"><span class="dot" id="d-dot"></span><span id="d-status">Aguardando</span></div>
-          <h3 id="d-title">Máquina 02 — Processamento</h3>
-        </div>
-        <div class="gear-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#gear"/></svg>
-        </div>
+      <div class="status" id="d-status-box" data-state="aguardando">
+        <span class="dot"></span><span id="d-status">Aguardando</span>
+        <span class="iot-tag" id="iot-tag" hidden>IoT ATIVO</span>
       </div>
+      <h3 id="d-title">Máquina 02 — Processamento</h3>
 
       <div class="metric">
         <div class="metric-row">
@@ -241,17 +325,48 @@
         <div class="stat"><small>Eficiência</small><b id="eff">98%</b></div>
         <div class="stat"><small>Uptime</small><b id="uptime">4h 22m</b></div>
       </div>
+      <div class="detail-aviso" id="d-aviso" hidden>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        Vibração fora do padrão nominal
+      </div>
       <p class="note">* dados ilustrativos</p>
     </section>
 
-    <section class="card timeline">
+    <section class="card timeline" id="timeline-card">
       <p class="eyebrow">Linha do tempo</p>
       <p class="empty" id="empty">Aguardando início</p>
       <ul id="events"></ul>
     </section>
   </div>
 
-  <div class="cta-wrap">
+  <!-- Quadros da anomalia: aparecem depois da linha do tempo -->
+  <section class="alerta-panel" id="alerta" hidden aria-labelledby="alerta-titulo">
+    <div class="alerta-head">
+      <div class="alerta-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      </div>
+      <div>
+        <h2 id="alerta-titulo">Anomalia identificada — Máquina 02</h2>
+        <p>Temperatura e vibração acima dos limites nominais. A máquina ainda está operando. Como deseja agir?</p>
+      </div>
+    </div>
+    <div class="opcoes">
+      <button type="button" class="opcao opcao--ignorar" data-acao="ignorar">
+        <span class="topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="tag">Risco elevado</span></span>
+        <h3>Ignorar alerta</h3><small>Continuar sem intervenção</small><span class="sel">Selecionar opção →</span>
+      </button>
+      <button type="button" class="opcao opcao--verificar" data-acao="verificar">
+        <span class="topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="tag">Risco moderado</span></span>
+        <h3>Verificar dados</h3><small>Analisar leituras dos sensores antes de agir</small><span class="sel">Selecionar opção →</span>
+      </button>
+      <button type="button" class="opcao opcao--manutencao" data-acao="manutencao">
+        <span class="topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg><span class="tag">Ação recomendada</span></span>
+        <h3>Acionar manutenção</h3><small>Enviar equipe — intervenção preventiva</small><span class="sel">Selecionar opção →</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="cta-wrap" id="cta-wrap">
     <button class="cta" id="start" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg>
       Iniciar simulação com BZU →
@@ -264,20 +379,28 @@
   <span>Valores ilustrativos · Prova de conceito</span>
 </footer>
 
-<!-- Ícone de engrenagem reutilizável (troque pelos SVGs do Figma se quiser) -->
+<!-- Ícone de engrenagem reutilizável -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
 </svg>
 
 <script>
   const machines = [
-    { name: 'Máquina 01', role: 'Preparação',   temp: 64.0, tempLim: 80, vib: 0.90, vibLim: 2.0, eff: 97, uptime: '4h 22m' },
+    { name: 'Máquina 01', role: 'Preparação',    temp: 64.0, tempLim: 80, vib: 0.90, vibLim: 2.0, eff: 97, uptime: '4h 22m' },
     { name: 'Máquina 02', role: 'Processamento', temp: 71.0, tempLim: 80, vib: 1.10, vibLim: 2.0, eff: 98, uptime: '4h 22m' },
     { name: 'Máquina 03', role: 'Montagem',      temp: 58.5, tempLim: 75, vib: 0.70, vibLim: 2.0, eff: 96, uptime: '4h 22m' },
     { name: 'Máquina 04', role: 'Finalização',   temp: 49.0, tempLim: 70, vib: 0.50, vibLim: 1.5, eff: 99, uptime: '4h 22m' },
   ];
   const original = machines.map(m => ({ temp: m.temp, vib: m.vib, eff: m.eff }));  // para o Reiniciar
-  const labels = { aguardando: 'Aguardando', rodando: 'Em operação', ok: 'Normal', alerta: 'Alerta preditivo' };
+  const labels = { aguardando: 'Aguardando', operando: 'Operando', anomalia: 'Anomalia' };
+  const TXT_INICIAL = {
+    lead: 'A mesma linha de produção, agora com sensores IoT conectados. Observe como os dados podem antecipar uma anomalia.',
+    linha: 'Linha de produção — sensores IoT conectados',
+  };
+  const TXT_ANOMALIA = {
+    lead: 'Sensor detectou anomalia na Máquina 02. A máquina ainda está operando — você ainda tem tempo para agir.',
+    linha: 'Simulação de linha de produção — sensores IoT conectados',
+  };
   const $ = (id) => document.getElementById(id);
   let selected = 1, timers = [], running = false;
 
@@ -289,7 +412,7 @@
       const el = document.createElement('div');
       el.className = 'machine' + (i === selected ? ' selected' : '');
       el.id = 'm' + i; el.dataset.state = 'aguardando';
-      el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#gear"/></svg>
+      el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gear"/></svg>
         <strong>${m.name}</strong>
         <div class="state"><span class="dot"></span><span>${labels.aguardando}</span></div>`;
       el.onclick = () => select(i);
@@ -314,30 +437,32 @@
     const m = machines[selected], st = $('m' + selected).dataset.state;
     $('d-title').textContent = `${m.name} — ${m.role}`;
     $('d-status').textContent = labels[st];
-    const dot = $('d-dot');
-    dot.style.background = { aguardando: '', rodando: '#8e51ff', ok: '#5bca6d', alerta: '#f5a524' }[st];
+    $('d-status-box').dataset.state = st;
+    $('iot-tag').hidden = st === 'aguardando';
 
-    // Valores da máquina selecionada (escalas: temperatura 0–100 °C, vibração 0–4 mm/s)
+    // Escalas: temperatura 0–100 °C, vibração 0–4 mm/s (m.vibPct força a largura na anomalia)
     $('temp-v').textContent = m.temp.toFixed(1) + '°C';
     $('temp-b').style.width = Math.min(100, m.temp) + '%';
     $('temp-l').textContent = 'Limite: ' + m.tempLim + '°C';
     $('vib-v').textContent = m.vib.toFixed(2) + ' mm/s';
-    $('vib-b').style.width = Math.min(100, m.vib / 4 * 100) + '%';
+    $('vib-b').style.width = (m.vibPct ?? Math.min(100, m.vib / 4 * 100)) + '%';
     $('vib-l').textContent = 'Limite: ' + m.vibLim.toFixed(1) + ' mm/s';
     $('eff').textContent = m.eff + '%';
     $('uptime').textContent = m.uptime;
+    $('d-aviso').hidden = st !== 'anomalia';
   }
 
-  function setMetrics(i, temp, vib, eff) {
-    Object.assign(machines[i], { temp, vib, eff });
+  function setMetrics(i, temp, vib, eff, vibPct) {
+    Object.assign(machines[i], { temp, vib, eff, vibPct });
     if (i === selected) updateDetail();
   }
 
-  function log(time, text, warn) {
+  // Adiciona um evento na linha do tempo. tom: 'ok' (verde), 'warn' (laranja) ou 'erro' (vermelho)
+  function log(time, text, tom) {
     $('empty').style.display = 'none';
     const li = document.createElement('li');
-    if (warn) li.className = 'warn';
-    li.innerHTML = `<time>${time}</time><span>${text}</span>`;
+    li.className = 'aparece' + (tom && tom !== 'ok' ? ' ' + tom : '');
+    li.innerHTML = `<span class="tl-dot"></span><div><time>${time}</time><span class="txt">${text}</span></div>`;
     $('events').appendChild(li);
   }
 
@@ -350,25 +475,48 @@
     $('app').classList.add('running');
     select(1);
 
-    later(0,    () => { setState(0, 'rodando'); log('00:00', 'Máquina 01 iniciou a preparação.'); });
-    later(1500, () => { setState(0, 'ok'); $('link1').classList.add('done'); setState(1, 'rodando'); log('00:15', 'Máquina 02 iniciou o processamento.'); });
-    later(3000, () => { setMetrics(1, 76.5, 1.55, 94); log('00:30', 'Sensores detectam aumento de temperatura na Máquina 02.', true); });
-    later(4500, () => { setMetrics(1, 79.2, 1.85, 91); setState(1, 'alerta'); log('00:45', 'Alerta preditivo: anomalia antecipada antes da parada completa.', true); });
-    later(6000, () => { setMetrics(1, 72.0, 1.20, 97); setState(1, 'ok'); $('link2').classList.add('done'); setState(2, 'rodando'); log('01:00', 'Manutenção acionada. Máquina 02 estabilizada.'); });
-    later(7500, () => { setState(2, 'ok'); $('link3').classList.add('done'); setState(3, 'rodando'); log('01:15', 'Máquina 03 concluiu a montagem.'); });
-    later(9000, () => { setState(3, 'ok'); log('01:30', 'Linha concluída sem parada. Compare com a Simulação 1.'); running = false; $('start').disabled = false; });
+    // 1) Linha do tempo aparece com o primeiro evento e as máquinas passam a "Operando"
+    later(0, () => {
+      machines.forEach((_, i) => setState(i, 'operando'));
+      $('timeline-card').classList.add('aparece');
+      log('10:00', 'Monitoramento BZU ativo', 'ok');
+    });
+    // 2) Sensor detecta a anomalia na Máquina 02
+    later(1500, () => {
+      setMetrics(1, 77.5, 2.01, 61, 66);
+      setState(1, 'anomalia');
+      log('10:08', 'Sensor detecta anomalia — Máquina 02', 'erro');
+      $('lead').textContent = TXT_ANOMALIA.lead;
+      $('linha-titulo').textContent = TXT_ANOMALIA.linha;
+      $('reset2').hidden = false;
+      $('cta-wrap').style.display = 'none';
+    });
+    // 3) Logo em seguida, aparecem os quadros da anomalia
+    later(2500, () => {
+      const a = $('alerta');
+      a.hidden = false; a.classList.add('aparece');
+      a.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      running = false;
+    });
   }
 
   function reset() {
     timers.forEach(clearTimeout); timers = []; running = false;
-    $('start').disabled = false; $('app').classList.remove('running');
+    $('start').disabled = false; $('cta-wrap').style.display = '';
+    $('app').classList.remove('running');
     $('events').innerHTML = ''; $('empty').style.display = '';
-    machines.forEach((m, i) => Object.assign(m, original[i]));
+    $('alerta').hidden = true; $('alerta').classList.remove('aparece');
+    $('timeline-card').classList.remove('aparece');
+    $('reset2').hidden = true;
+    $('lead').textContent = TXT_INICIAL.lead;
+    $('linha-titulo').textContent = TXT_INICIAL.linha;
+    machines.forEach((m, i) => { Object.assign(m, original[i]); delete m.vibPct; });
     selected = 1; render();
   }
 
   $('start').onclick = start;
   $('reset').onclick = reset;
+  $('reset2').onclick = reset;
   render();
 </script>
 </body>
