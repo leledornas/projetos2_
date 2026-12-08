@@ -93,7 +93,7 @@
     padding: 16px; border-radius: 12px;
     background: rgba(47, 13, 104, 0.3);
     border: 1px solid rgba(127, 34, 254, 0.4);
-    cursor: pointer; transition: box-shadow .3s, border-color .3s;
+    cursor: default; pointer-events: none; transition: box-shadow .3s, border-color .3s;
   }
   .machine.selected {
     border-color: transparent;
@@ -292,7 +292,6 @@
       el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#gear"/></svg>
         <strong>${m.name}</strong>
         <div class="state"><span class="dot"></span><span>${labels.aguardando}</span></div>`;
-      el.onclick = () => select(i);
       pipe.appendChild(el);
     });
     select(selected);
