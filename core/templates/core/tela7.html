@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} • BZU IoTech</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'core/css/tela7.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <img class="logo" src="{% static 'core/img/logo.svg' %}" alt="IoTech">
+    <ol class="progresso">
+      {% for passo in passos %}
+      <li class="{% if passo.ativo %}atual{% elif forloop.last %}futuro{% else %}feito{% endif %}">{{ passo.label }}</li>
+      {% endfor %}
+    </ol>
+    <a class="reiniciar-topo" href="{% url 'core:intro' %}">{% include "core/includes/icone.html" with nome="restart" %}Reiniciar</a>
+  </header>
+
+  <main><div class="conteudo {{ situacao }}">
+  <section class="cabecalho">
+    <div>
+      <div class="selos">
+        <span class="selo-sim">Simulação 02</span>
+        <span class="status {{ cor }}"><i></i>{{ selo }}</span>
+      </div>
+      <h1>{{ titulo }}</h1>
+      <p class="subtitulo">{{ subtitulo }}</p>
+      <p class="apagado">{{ conclusao }}</p>
+    </div>
+    <a class="reiniciar" href="{% url 'core:intro' %}">{% include "core/includes/icone.html" with nome="restart" %}Reiniciar</a>
+  </section>
+
+  <section class="painel linha">
+    <h2 class="rotulo">Linha de produção — sensores IoT conectados</h2>
+    <div class="maquinas">
+      {% for m in maquinas %}
+      <article class="maquina {% if m.destaque %}destaque {{ m.cor }}{% endif %}">
+        <svg class="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+        <div><strong>{{ m.nome }}</strong>{% if m.setor %}<small>{{ m.setor }}</small>{% endif %}</div>
+        <span class="estado {{ m.cor }}"><i></i>{{ m.estado }}</span>
+        {% if m.destaque %}<b class="marca">{{ m.marca }}</b>{% endif %}
+      </article>
+      {% if not forloop.last %}<span class="conector"></span>{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="grade">
+    <section class="painel detalhe">
+      <div class="estado forte {{ cor }}"><i></i>{{ estado }}<em>IoT ATIVO</em></div>
+      <h3>Máquina 02 — Processamento</h3>
+
+      <div class="medida">
+        <span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                </svg>Temperatura</span>
+        <b class="{{ cor }}">{{ temperatura }}</b>
+      </div>
+      <div class="barra {{ cor }}"><i style="width: {{ temp_barra|stringformat:'s' }}%"></i></div>
+      <p class="limite">Limite: 80°C</p>
+
+      <div class="medida">
+        <span>{% include "core/includes/icone.html" with nome="activity" %}Vibração</span>
+        <b class="{{ cor }}">{{ vibracao }}</b>
+      </div>
+      <div class="barra {{ cor }}"><i style="width: {{ vib_barra|stringformat:'s' }}%"></i></div>
+      <p class="limite">Limite: 2.0 mm/s</p>
+
+      <div class="indicadores">
+        <div><span>Eficiência</span><b>{{ eficiencia }}</b></div>
+        <div><span>Uptime</span><b>4h 22m</b></div>
+      </div>
+      <p class="nota">* dados ilustrativos</p>
+    </section>
+
+    <div class="coluna">
+      <section class="painel">
+        <h2 class="rotulo">Linha do tempo</h2>
+        <ol class="tempo">
+          {% for hora, texto, ponto in tempo %}
+          <li class="{{ ponto }}"><small>{{ hora }}</small>{{ texto }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section class="painel diagnostico">
+        <span class="icone">{% include "core/includes/icone.html" with nome=icone %}</span>
+        <h3 class="{{ cor }}">{{ diag_titulo }}</h3>
+        {% if diag_selo %}<span class="recomendada">{{ diag_selo }}</span>{% endif %}
+        <p>{{ diag_texto }}</p>
+        <div class="numeros">
+          {% for valor, legenda in numeros %}
+          <div><b>{{ valor }}</b><span>{{ legenda }}</span></div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="acao">
+    {% if situacao == "bem" %}
+      <a class="comparativo" href="{% url 'core:comparativo' %}">{% include "core/includes/icone.html" with nome="chart" %}Ver comparativo final →</a>
+    {% else %}
+      <a class="manutencao" href="{% url 'core:tela7_bem' %}">
+        <span>Acionar manutenção</span>
+      </a>
+    {% endif %}
+  </div>
+</div></main>
+
+  <footer class="rodape">
+    <span>BZU • IoTech— Simulador de Efeito Dominó</span>
+    <span>Valores ilustrativos · Prova de conceito</span>
+  </footer>
+</body>
+</html>
