@@ -20,8 +20,12 @@ ol { list-style: none; }
 .progresso .atual { color: #b50be6; }
 .progresso .atual::before { width: 40px; background: #b50be6; }
 .progresso .futuro { opacity: .2; }
-.reiniciar-topo, .reiniciar { display: flex; align-items: center; border: 1px solid rgba(77,23,154,.4); border-radius: 8px; }
-.reiniciar-topo { gap: 6px; padding: 6px 10px; font-size: 11px; color: #6b5fa0; }
+.reiniciar { display: flex; align-items: center; border: 1px solid rgba(77,23,154,.4); border-radius: 8px; }
+/* Reiniciar da topbar — mesmo modelo do botão do Comparativo */
+.btn-reiniciar { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 14px; border-radius: 8px; font-size: 11px; font-weight: 400; color: #a78bfa; background: rgba(20,8,44,.7); border: 1px solid rgba(124,58,237,.32); transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.btn-reiniciar:hover { background: rgba(88,28,135,.35); border-color: rgba(167,139,250,.6); color: #ddd0ff; }
+.btn-reiniciar svg { transition: transform .4s ease; }
+.btn-reiniciar:hover svg { transform: rotate(-200deg); }
 .reiniciar { gap: 8px; padding: 8px 16px; font-size: 12px; color: #a684ff; border-color: rgba(112,8,231,.4); }
 
 .conteudo { width: 100%; max-width: 1024px; margin: 0 auto; padding: 24px; }
@@ -104,7 +108,7 @@ h1 { font-size: 18px; line-height: 28px; padding-top: 4px; }
 
 @media (max-width: 760px) {
   .progresso { display: none; }
-  .reiniciar-topo { margin-left: auto; }
+  .btn-reiniciar { margin-left: auto; }
   .cabecalho { flex-direction: column; }
   .maquinas { flex-direction: column; align-items: stretch; }
   .conector { display: none; }
@@ -114,7 +118,7 @@ h1 { font-size: 18px; line-height: 28px; padding-top: 4px; }
 }
 
 /* ícones */
-.reiniciar-topo svg { width: 11px; height: 11px; }
+.btn-reiniciar svg { width: 12px; height: 12px; }
 .reiniciar svg, .medida svg { width: 12px; height: 12px; }
 .comparativo svg { width: 15px; height: 15px; }
 .gear { width: 24px; height: 24px; color: #7008e7; }
