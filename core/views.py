@@ -222,3 +222,9 @@ def comparativo(request):
         "mudancas": MUDANCAS_BZU,
         "passos": _passos(4),
     })
+
+def quem_somos(request):
+    # Tela 9: apresenta a equipe. O botão "Reiniciar" volta para o comparativo.
+    return render(request, "core/quem_somos.html", {
+        "passos": [{"label": l, "ativo": False} for l in PASSOS_LABELS],
+    })

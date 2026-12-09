@@ -1,0 +1,174 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoTech · Quem somos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/intro.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/simulacao.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/comparativo.css' %}">
+  <style>
+    /* Tela 9 — Quem somos
+       Medidas do frame do Figma (1167 x 690). Tudo é multiplicado por --k,
+       então a tela mantém exatamente as mesmas proporções em qualquer tamanho de janela. */
+    .app--quem-somos {
+      --k: min(calc(100vw / 1167), calc(100vh / 690));
+      min-height: 100vh;
+      background: #08041a;
+      overflow: hidden;
+    }
+
+    /* Topbar igual ao frame */
+    .app--quem-somos .topbar {
+      position: relative;
+      z-index: 2;
+      height: 55px;
+      flex: 0 0 55px;
+      background: #0e0923;
+      border-bottom-color: #210b47;
+    }
+    .app--quem-somos .logo { left: 24px; }
+    .app--quem-somos .logo img { height: 21px; }
+    .app--quem-somos .step__bar { width: 15px; }
+    .app--quem-somos .step:nth-child(-n+3) .step__bar { background: #2a0f5a; }
+    .app--quem-somos .step:nth-child(4) .step__bar { background: #180b36; }
+    .app--quem-somos .step:nth-child(5) .step__bar { background: #140a2e; }
+    .app--quem-somos .btn-reiniciar {
+      right: 24px;
+      height: 31px;
+      font-size: 10px;
+      padding: 0 12px;
+      gap: 6px;
+      color: #6b5aa0;
+      background: transparent;
+      border-color: #1e0c44;
+    }
+    .app--quem-somos .btn-reiniciar:hover { color: #ddd0ff; background: rgba(88, 28, 135, 0.35); border-color: rgba(167, 139, 250, 0.6); }
+    .app--quem-somos .btn-reiniciar svg { width: 12px; height: 12px; }
+
+    /* Palco: ocupa a janela inteira e centraliza o frame de 1167 x 690 */
+    .qs {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .qs__palco {
+      position: relative;
+      width: calc(var(--k) * 1167);
+      height: calc(var(--k) * 690);
+    }
+
+    /* Texto à esquerda (valores do Figma) */
+    .qs__titulo {
+      position: absolute;
+      left: calc(var(--k) * 65);
+      top: calc(var(--k) * 213);
+      width: calc(var(--k) * 354);
+      font-size: calc(var(--k) * 60.8);
+      line-height: calc(var(--k) * 76);
+      letter-spacing: calc(var(--k) * -1.52);
+      text-align: center;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #9466c6;
+    }
+    .qs__desc {
+      position: absolute;
+      left: calc(var(--k) * 73);
+      top: calc(var(--k) * 298);
+      width: calc(var(--k) * 339);
+      font-size: calc(var(--k) * 23.75);
+      line-height: calc(var(--k) * 29.7);
+      letter-spacing: calc(var(--k) * -0.59);
+      text-align: left;
+      font-weight: 400;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+    .qs__desc strong { font-weight: 700; }
+
+    /* Foto à direita (Figma): X 462, Y 156, 665,9 x 377,78, raio 30,47 */
+    .qs__foto {
+      position: absolute;
+      left: calc(var(--k) * 462);
+      top: calc(var(--k) * 156);
+      width: calc(var(--k) * 665.9);
+      height: calc(var(--k) * 377.78);
+      border-radius: calc(var(--k) * 30.47);
+      overflow: hidden;
+      line-height: 0;
+      box-shadow: 0 0 calc(var(--k) * 72) rgba(140, 40, 255, 0.45);
+    }
+    .qs__foto img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.278);   /* mesmo enquadramento (zoom) usado no Figma */
+    }
+
+    /* Celular: empilha em coluna */
+    @media (max-width: 700px) {
+      .app--quem-somos { overflow: visible; }
+      .qs { position: static; display: block; padding: 32px 24px 48px; pointer-events: auto; }
+      .qs__palco { width: auto; height: auto; display: flex; flex-direction: column; gap: 24px; }
+      .qs__titulo, .qs__desc, .qs__foto { position: static; width: auto; height: auto; letter-spacing: normal; }
+      .qs__titulo { text-align: left; }
+      .qs__titulo { font-size: 40px; line-height: 1.2; }
+      .qs__desc { font-size: 18px; line-height: 25px; white-space: normal; }
+      .qs__desc br { display: none; }
+      .qs__foto { border-radius: 22px; box-shadow: 0 0 40px rgba(140, 40, 255, 0.45); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app app--sim app--comparativo app--quem-somos" id="app">
+
+    <header class="topbar">
+      <a class="logo" href="{% url 'core:intro' %}" aria-label="IoTech">
+        <img src="{% static 'core/img/logo.svg' %}" alt="IoTech" width="80" height="21">
+      </a>
+
+      <nav class="stepper" aria-label="Progresso">
+        {% for passo in passos %}
+          <div class="step{% if passo.ativo %} is-active{% endif %}">
+            <span class="step__bar"></span>
+            <span class="step__label">{{ passo.label }}</span>
+          </div>
+        {% endfor %}
+      </nav>
+
+      <a class="btn-reiniciar" href="{% url 'core:comparativo' %}">
+        {% include "core/includes/icone.html" with nome="restart" %}
+        Reiniciar
+      </a>
+    </header>
+
+    <main class="qs">
+      <div class="qs__palco">
+        <h1 class="qs__titulo">Quem Somos</h1>
+
+        <p class="qs__desc">
+          Somos a equipe <strong>IoTech</strong>, formada<br>
+          por estudantes do 2º período de<br>
+          Design e de Ciência da<br>
+          Computação da CESAR School,<br>
+          em parceria com a BZUTech na<br>
+          cadeira de projetos 2.
+        </p>
+
+        <figure class="qs__foto">
+          <img src="{% static 'core/img/img_grupo.jpg' %}" alt="Equipe IoTech reunida com integrantes da BZUTech">
+        </figure>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>
