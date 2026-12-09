@@ -30,7 +30,8 @@
       <p class="subtitulo">{{ subtitulo }}</p>
       <p class="apagado">{{ conclusao }}</p>
     </div>
-    <a class="reiniciar" href="{% url 'core:intro' %}">{% include "core/includes/icone.html" with nome="restart" %}Reiniciar</a>
+    <!-- Volta para o início da Simulação 2 (tela5) -->
+    <a class="reiniciar" href="{% url 'core:tela5' %}">{% include "core/includes/icone.html" with nome="restart" %}Reiniciar Simulação 2</a>
   </section>
 
   <section class="painel linha">

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -42,7 +42,8 @@
     backdrop-filter: blur(14px);
     border-bottom: 0.8px solid rgba(77, 23, 154, 0.4);
   }
-  .logo { font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: #b50be6; width: 79px; }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; }
+  .logo img { display: block; height: 21px; width: auto; }
   .progress { flex: 1; display: flex; justify-content: center; padding: 0 8px; }
   .progress ol { list-style: none; display: flex; align-items: center; gap: 8px; }
   .step { display: flex; align-items: center; gap: 4px; opacity: .5; font-size: 9px; color: var(--muted); }
@@ -54,6 +55,7 @@
   .sep { width: 8px; height: 2px; border-radius: 99px; background: var(--bar-bg); }
 
   .btn-ghost {
+    text-decoration: none;
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 10px; border-radius: 8px;
     border: 0.8px solid rgba(77, 23, 154, 0.4);
@@ -93,7 +95,7 @@
     padding: 16px; border-radius: 12px;
     background: rgba(47, 13, 104, 0.3);
     border: 1px solid rgba(127, 34, 254, 0.4);
-    cursor: pointer; transition: box-shadow .3s, border-color .3s;
+    cursor: default; pointer-events: none; transition: box-shadow .3s, border-color .3s;
   }
   .machine.selected {
     border-color: transparent;
@@ -171,8 +173,9 @@
 <body>
 
 <header>
-  <!-- Troque este texto pelo logo exportado do Figma (SVG): <img src="assets/logo.svg" alt="IoTech"> -->
-  <div class="logo">iotech</div>
+  <a class="logo" href="{% url 'core:intro' %}" aria-label="IoTech">
+    <img src="{% static 'core/img/logo.svg' %}" alt="IoTech" width="80" height="21">
+  </a>
   <nav class="progress" aria-label="Etapas">
     <ol>
       <li class="step"><i></i>Início</li><li class="sep"></li>
@@ -182,10 +185,10 @@
       <li class="step future"><i></i>Comparativo</li>
     </ol>
   </nav>
-  <button class="btn-ghost" id="reset" type="button">
+  <a class="btn-ghost" id="reset" href="{% url 'core:intro' %}">
     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
     Reiniciar
-  </button>
+  </a>
 </header>
 
 <main id="app">
@@ -292,7 +295,6 @@
       el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#gear"/></svg>
         <strong>${m.name}</strong>
         <div class="state"><span class="dot"></span><span>${labels.aguardando}</span></div>`;
-      el.onclick = () => select(i);
       pipe.appendChild(el);
     });
     select(selected);
@@ -367,8 +369,8 @@
     selected = 1; render();
   }
 
-  $('start').onclick = start;
-  $('reset').onclick = reset;
+  // Ao clicar, segue direto para a tela da anomalia (opções: ignorar, verificar dados, acionar manutenção)
+  $('start').onclick = () => { window.location.href = "{% url 'core:decisao' %}"; };
   render();
 </script>
 </body>
