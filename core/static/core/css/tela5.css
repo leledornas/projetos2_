@@ -45,6 +45,24 @@ header {
 .step.future i { background: #4d179a; }
 .sep { width: 8px; height: 2px; border-radius: 99px; background: var(--bar-bg); }
 
+/* Reiniciar da topbar — mesmo modelo do botão do Comparativo */
+.btn-reiniciar {
+  display: inline-flex; align-items: center; gap: 7px;
+  flex: 0 0 auto; height: 28px; padding: 0 14px; border-radius: 8px;
+  font-family: 'Outfit', system-ui, sans-serif; font-size: 11px; font-weight: 400; white-space: nowrap;
+  color: #a78bfa; text-decoration: none;
+  background: rgba(20, 8, 44, 0.7);
+  border: 1px solid rgba(124, 58, 237, 0.32);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.btn-reiniciar:hover { background: rgba(88, 28, 135, 0.35); border-color: rgba(167, 139, 250, 0.6); color: #ddd0ff; }
+.btn-reiniciar svg { width: 12px; height: 12px; transition: transform 0.4s ease; }
+.btn-reiniciar:hover svg { transform: rotate(-200deg); }
+/* Segundo Reiniciar (aparece após a anomalia), alinhado à direita na linha dos selos */
+.btn-reiniciar--lado { margin-left: auto; }
+/* "Reiniciar Simulação 2": mesmo tamanho do botão da tela7 */
+.btn-reiniciar--sim2 { height: auto; gap: 8px; padding: 8px 16px; font-size: 12px; }
+
 .btn-ghost {
   text-decoration: none;
   display: inline-flex; align-items: center; gap: 6px;
