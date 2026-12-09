@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 ETAPAS = [
     {"codigo": "M01", "nome": "Preparação"},
@@ -128,18 +128,9 @@ def intervalo(request):
         "passos": _passos(2),
     })
 
-
 def decisao(request):
-    # Tela 6: alerta de anomalia na Máquina 02 + decisão do operador (US04/US06).
-    return render(request, "core/decisao.html", {
-        "maquinas": MAQUINAS_SIM2,
-        "selecionada": 2,
-        "config": {
-            "eventos": EVENTOS_DECISAO,
-            "estabilizada": MAQUINA2_ESTABILIZADA,
-        },
-        "passos": _passos(3),
-    })
+    # A decisão agora acontece dentro da Tela 5. O endereço antigo manda para lá.
+    return redirect("core:tela5")
 
 def tela5(request):
     return render(request, 'core/tela5.html')
