@@ -369,8 +369,8 @@
     selected = 1; render();
   }
 
-  // Ao clicar, segue direto para a tela da anomalia (opções: ignorar, verificar dados, acionar manutenção)
-  $('start').onclick = () => { window.location.href = "{% url 'core:decisao' %}"; };
+  $('start').onclick = start;
+  $('reset').onclick = reset;
   render();
 </script>
 </body>

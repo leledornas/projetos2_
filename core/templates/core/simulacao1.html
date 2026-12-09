@@ -9,6 +9,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'core/css/intro.css' %}">
   <link rel="stylesheet" href="{% static 'core/css/simulacao.css' %}">
+  <style>
+    /* Máquinas só informativas: não recebem clique nem hover. A Máquina 02 já vem em destaque. */
+    .app--sim .mcard { pointer-events: none; cursor: default; }
+    /* Máquina 02 em destaque: fundo escuro, sem borda e brilho lilás difuso */
+    .app--sim .mcard.is-selected:not(.is-failing) {
+      background: #170b38;
+      border-color: transparent;
+      box-shadow: 0 0 25px rgba(185, 145, 232, .54), 0 0 42px rgba(217, 70, 239, .17);
+    }
+
+    /* Cards e botão com as mesmas medidas da Simulação 2 (tela 5) */
+    .app--sim .line { width: 100%; }
+    .app--sim .line__link { width: 28px; margin: 0 4px; }
+    .app--sim .mcard,
+    .app--sim .mcard.is-selected {
+      flex: 1 1 0; min-width: 0; width: auto; height: 115px;
+      border-radius: 14px; gap: 5px;
+    }
+    .app--sim .mcard__icon   { width: 26px; height: 26px; margin-bottom: 2px; }
+    .app--sim .mcard__name   { font-size: 13px; }
+    .app--sim .mcard__stage  { display: none; }
+    .app--sim .mcard__status { margin-top: 2px; font-size: 11px; }
+    .app--sim .mcard .dot    { width: 11px; height: 11px; }
+
+    .app--sim .cta--falha {
+      display: flex; align-items: center; justify-content: center;
+      width: fit-content; min-width: 0; height: 54px;
+      margin: 28px auto 0; padding: 0 34px; gap: 10px;
+      font-size: 14.5px; border: 0;
+    }
+  </style>
 </head>
 <body>
   <div class="app app--sim">
@@ -63,14 +94,11 @@
 
       <!-- Linha de produção -->
       <section class="panel panel--line" aria-labelledby="linha-titulo">
-        <h2 class="panel__label" id="linha-titulo">Linha de produção — clique para inspecionar</h2>
+        <h2 class="panel__label" id="linha-titulo">Linha de produção</h2>
 
-        <div class="line" role="tablist" aria-label="Máquinas da linha de produção">
+        <div class="line" role="group" aria-label="Máquinas da linha de produção">
           {% for m in maquinas %}
-            <button type="button"
-                    class="mcard{% if m.id == selecionada %} is-selected{% endif %}"
-                    role="tab"
-                    aria-selected="{% if m.id == selecionada %}true{% else %}false{% endif %}"
+            <div class="mcard{% if m.id == 2 %} is-selected{% endif %}"
                     data-id="{{ m.id }}"
                     data-nome="{{ m.nome }}"
                     data-etapa="{{ m.etapa }}"
@@ -88,7 +116,7 @@
               <span class="mcard__name">{{ m.nome }}</span>
               <span class="mcard__stage">{{ m.etapa }}</span>
               <span class="mcard__status"><span class="dot"></span><span class="mcard__status-txt">Aguardando</span></span>
-            </button>
+            </div>
             {% if not forloop.last %}<span class="line__link" aria-hidden="true"></span>{% endif %}
           {% endfor %}
         </div>
@@ -191,8 +219,6 @@
           <path d="M5 12h14M13 6l6 6-6 6"/>
         </svg>
       </button>
-
-      <p class="sim__dica" id="dica-selecao">Selecione uma máquina para iniciar a falha</p>
 
       <!-- Tela 3: próxima simulação (rota ainda não existe) -->
       <a class="cta cta--proxima" id="btn-proxima" href="{% url 'core:intervalo' %}" hidden>
