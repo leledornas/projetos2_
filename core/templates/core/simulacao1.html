@@ -10,9 +10,7 @@
   <link rel="stylesheet" href="{% static 'core/css/intro.css' %}">
   <link rel="stylesheet" href="{% static 'core/css/simulacao.css' %}">
   <style>
-    /* Máquinas só informativas: não recebem clique nem hover. A Máquina 02 já vem em destaque. */
-    .app--sim .mcard { pointer-events: none; cursor: default; }
-    /* Máquina 02 em destaque: fundo escuro, sem borda e brilho lilás difuso */
+    /* Máquina selecionada em destaque: fundo escuro, sem borda e brilho lilás difuso */
     .app--sim .mcard.is-selected:not(.is-failing) {
       background: #170b38;
       border-color: transparent;
@@ -32,6 +30,9 @@
     .app--sim .mcard__stage  { display: none; }
     .app--sim .mcard__status { margin-top: 2px; font-size: 11px; }
     .app--sim .mcard .dot    { width: 11px; height: 11px; }
+
+    /* Depois de "Iniciar falha", as máquinas deixam de ser clicáveis */
+    .app.is-falha .mcard { pointer-events: none; cursor: default; }
 
     .app--sim .cta--falha {
       display: flex; align-items: center; justify-content: center;
@@ -94,11 +95,14 @@
 
       <!-- Linha de produção -->
       <section class="panel panel--line" aria-labelledby="linha-titulo">
-        <h2 class="panel__label" id="linha-titulo">Linha de produção</h2>
+        <h2 class="panel__label" id="linha-titulo">Linha de produção — clique para inspecionar</h2>
 
-        <div class="line" role="group" aria-label="Máquinas da linha de produção">
+        <div class="line" role="tablist" aria-label="Máquinas da linha de produção">
           {% for m in maquinas %}
-            <div class="mcard{% if m.id == 2 %} is-selected{% endif %}"
+            <button type="button"
+                    class="mcard{% if m.id == 2 %} is-selected{% endif %}"
+                    role="tab"
+                    aria-selected="{% if m.id == 2 %}true{% else %}false{% endif %}"
                     data-id="{{ m.id }}"
                     data-nome="{{ m.nome }}"
                     data-etapa="{{ m.etapa }}"
@@ -116,7 +120,7 @@
               <span class="mcard__name">{{ m.nome }}</span>
               <span class="mcard__stage">{{ m.etapa }}</span>
               <span class="mcard__status"><span class="dot"></span><span class="mcard__status-txt">Aguardando</span></span>
-            </div>
+            </button>
             {% if not forloop.last %}<span class="line__link" aria-hidden="true"></span>{% endif %}
           {% endfor %}
         </div>

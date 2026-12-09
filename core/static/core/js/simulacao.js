@@ -114,7 +114,10 @@ document.addEventListener("DOMContentLoaded", () => {
     atualizarBotao();
   }
 
-  cards.forEach((card) => card.addEventListener("click", () => inspecionar(card)));
+  cards.forEach((card) => card.addEventListener("click", () => {
+    if (emAndamento) return;      // depois de "Iniciar falha" não troca mais a máquina
+    inspecionar(card);
+  }));
 
   // Nenhuma máquina vem selecionada, a não ser que o HTML marque uma
   const inicial = document.querySelector(".mcard.is-selected");
