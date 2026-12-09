@@ -196,6 +196,10 @@ function revelar(el, atraso = 0) {
 function anomalia() {
   if (running) return;
 
+  // Guarda a máquina que o usuário selecionou
+  const maquinaAlvo = selected;
+  const maquina = machines[maquinaAlvo];
+
   running = true;
 
   $('start').disabled = true;
@@ -207,11 +211,9 @@ function anomalia() {
     el.style.cursor = 'default';
   });
 
-  // Mantém a Máquina 02 selecionada
-  selected = 1;
-
+  // Mantém selecionada a máquina escolhida pelo usuário
   document.querySelectorAll('.machine').forEach((el, i) => {
-    el.classList.toggle('selected', i === 1);
+    el.classList.toggle('selected', i === maquinaAlvo);
   });
 
   updateDetail();
@@ -233,19 +235,19 @@ function anomalia() {
     log('10:00', 'Monitoramento BZU ativo');
   });
 
-  // 2. O sensor detecta a anomalia na Máquina 02
+  // 2. O sensor detecta a anomalia na máquina selecionada
   later(2000, () => {
     anomaliaAtiva = true;
 
-    setState(1, 'anomalia');
+    setState(maquinaAlvo, 'anomalia');
 
     const badge = document.createElement('span');
     badge.className = 'alert-badge reveal';
     badge.textContent = '!';
 
-    $('m1').appendChild(badge);
+    $('m' + maquinaAlvo).appendChild(badge);
 
-    setMetrics(1, 77.5, 2.01, 61);
+    setMetrics(maquinaAlvo, 77.5, 2.01, 61);
 
     $('gear-box').hidden = true;
 
@@ -255,7 +257,7 @@ function anomalia() {
     const lead = $('lead');
 
     lead.textContent =
-      'Sensor detectou anomalia na Máquina 02. A máquina ainda está operando — você ainda tem tempo para agir.';
+      `Sensor detectou anomalia na ${maquina.name}. A máquina ainda está operando — você ainda tem tempo para agir.`;
 
     lead.style.maxWidth = 'none';
 
@@ -274,7 +276,7 @@ function anomalia() {
   later(2400, () => {
     log(
       '10:08',
-      'Sensor detecta anomalia — Máquina 02',
+      `Sensor detecta anomalia — ${maquina.name}`,
       true
     );
   });
