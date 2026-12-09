@@ -82,6 +82,9 @@
     .btn-reiniciar:hover { background: rgba(88, 28, 135, 0.35); border-color: rgba(167, 139, 250, 0.6); color: #ddd0ff; }
     .topbar .btn-reiniciar { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); }
     .btn-reiniciar--lg { height: 36px; padding: 0 22px; font-size: 13px; margin-left: auto; }
+    .btn-reiniciar--lg + .btn-reiniciar--lg { margin-left: 0; }
+    .btn-reiniciar svg { transition: transform .4s ease; }
+    .btn-reiniciar:hover svg { transform: rotate(-200deg); }
 
     /* ---------- Conteúdo ---------- */
     .sim {
@@ -262,6 +265,8 @@
       .sim { padding: 24px 16px; }
     }
   </style>
+  <link rel="stylesheet" href="{% static 'core/css/transicoes.css' %}">
+  <script src="{% static 'core/js/transicoes.js' %}"></script>
 </head>
 <body>
   <div class="app" id="app">
@@ -294,12 +299,13 @@
         <span class="tag">Simulação 02</span>
         <span class="status-bzu">Monitoramento BZU: ATIVO</span>
 
-        <a class="btn-reiniciar btn-reiniciar--lg" href="{% url 'core:intro' %}">
+        <!-- Novo: volta para o início da Simulação 2 (tela5) -->
+        <a class="btn-reiniciar btn-reiniciar--lg btn-reiniciar--sim2" href="{% url 'core:tela5' %}">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
           </svg>
-          Reiniciar
+          Reiniciar Simulação 2
         </a>
       </div>
 
