@@ -164,12 +164,23 @@
             text-decoration: none;
             background: rgba(20, 8, 44, 0.7);
             border: 1px solid rgba(124, 58, 237, 0.32);
-            transition: background 0.18s ease;
+            transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease; 
         }
 
         .btn-reiniciar:hover {
             background: rgba(88, 28, 135, 0.35);
+            border-color: rgba(167, 139, 250, 0.6); /* novo */
             color: #ddd0ff;
+        }
+
+        .btn-reiniciar svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.4s ease;
+        }
+
+        .btn-reiniciar:hover svg {
+            transform: rotate(-200deg);
         }
 
         /* CONTEÚDO PRINCIPAL */
@@ -360,7 +371,6 @@
 
             .btn-reiniciar {
                 right: 12px;
-                padding: 0 8px;
             }
 
             .intervalo {
@@ -436,7 +446,8 @@
         </nav>
 
         <a href="{% url 'core:intro' %}" class="btn-reiniciar">
-            ↻ Reiniciar
+            {% include "core/includes/icone.html" with nome="restart" %}
+    Reiniciar
         </a>
 
     </header>

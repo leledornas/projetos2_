@@ -16,7 +16,10 @@
       <li class="{% if passo.ativo %}atual{% elif forloop.last %}futuro{% else %}feito{% endif %}">{{ passo.label }}</li>
       {% endfor %}
     </ol>
-    <a class="reiniciar-topo" href="{% url 'core:intro' %}">{% include "core/includes/icone.html" with nome="restart" %}Reiniciar</a>
+    <a class="btn-reiniciar" href="{% url 'core:intro' %}">
+      {% include "core/includes/icone.html" with nome="restart" %}
+      Reiniciar
+    </a>
   </header>
 
   <main><div class="conteudo {{ situacao }}">
