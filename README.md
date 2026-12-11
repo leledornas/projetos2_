@@ -30,7 +30,14 @@ Este projeto propõe explorar de que forma a **Internet das Coisas (IoT)** pode 
 
 ## 🧭 Como Funciona
 
- - *Simulador Efeito Dominó*
+O **IoTech** é um simulador interativo que mostra como a falha de uma máquina pode afetar toda a linha de produção e como o monitoramento com IoT ajuda a detectar o problema antes de uma parada.
+
+1. **Simulação 1 — Sem monitoramento BZU.** O usuário inspeciona as máquinas da linha de produção e inicia uma falha. A linha do tempo mostra como a parada de uma máquina provoca atrasos na produção e nos pedidos, além de reduzir a produtividade.
+2. **Simulação 2 — Com monitoramento BZU.** O usuário acompanha indicadores como temperatura, vibração, eficiência e tempo de operação. Quando a temperatura e a vibração da Máquina 02 ultrapassam os limites, o simulador exibe um alerta enquanto ela ainda está operando.
+3. **Tomada de decisão.** Diante do alerta, o usuário pode ignorá-lo, verificar os dados ou acionar a manutenção preventiva. O simulador mostra as consequências da opção escolhida.
+4. **Comparativo final.** Após acionar a manutenção, o usuário pode comparar os dois cenários lado a lado e observar como a detecção antecipada e a intervenção afetam a linha de produção.
+
+Os dados e os valores de impacto são ilustrativos e fazem parte de uma demonstração acadêmica.
  
 ---
 
