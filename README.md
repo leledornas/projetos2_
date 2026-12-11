@@ -30,7 +30,7 @@ Este projeto propõe explorar de que forma a **Internet das Coisas (IoT)** pode 
 
 ## 🧭 Como Funciona
 
- - *[a definir]*
+ - *Simulador Efeito Dominó*
  
 ---
 
@@ -38,8 +38,8 @@ Este projeto propõe explorar de que forma a **Internet das Coisas (IoT)** pode 
  
 | Camada | Ferramentas |
 |---|---|
-| 🖥️ **Produto** | *a definir* |
-| 🎨 **Design** | Figma (UI, protótipo e design system) · *[outras ferramentas a definir]* |
+| 🖥️ **Produto** | *Simulador Efeito Dominó* |
+| 🎨 **Design** | Figma (UI, protótipo e design system) · *ChatGPT* |
 | 🗂️ **Gestão & Versionamento** | Git / GitHub · Jira |
  
 ---
@@ -47,10 +47,17 @@ Este projeto propõe explorar de que forma a **Internet das Coisas (IoT)** pode 
 ## 🛠️ Tecnologias Usadas
  
 **Produto**
-- *a definir*
+- **Simulador Efeito Dominó**
 **Design**
-- Figma (UI, protótipo e design system)
-- *[Outras ferramentas de pesquisa/design, a definir]*
+- FigmaJam (UI, protótipo e design system)
+- FigmaDesign
+- FigmaMake
+- Adobe Illustrator
+**CC**
+- Python
+- Django
+- Render
+- FigmaDev
 **Gestão & Versionamento**
 - Git / GitHub
 - Jira
