@@ -55,16 +55,19 @@ Os dados e os valores de impacto são ilustrativos e fazem parte de uma demonstr
  
 **Produto**
 - **Simulador Efeito Dominó**
-**Design**
+
+ **Design**
 - FigmaJam (UI, protótipo e design system)
 - FigmaDesign
 - FigmaMake
 - Adobe Illustrator
+  
 **CC**
 - Python
 - Django
 - Render
 - FigmaDev
+
 **Gestão & Versionamento**
 - Git / GitHub
 - Jira
